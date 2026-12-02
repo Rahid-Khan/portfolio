@@ -1,0 +1,300 @@
+{
+  "personal": {
+    "name": "Rahid Khan",
+    "title": "AI & Machine Learning Engineer",
+    "location": "Peshawar, Pakistan",
+    "email": "rahidka524@gmail.com",
+    "summary": "I build research agents, document search systems, and computer-vision models in Python. My work spans model evaluation, API design, and the interfaces people use to explore results.",
+    "about": "I’m an Artificial Intelligence undergraduate based in Peshawar, Pakistan. I build Python applications that connect ML workflows to interfaces people can use, from inspecting a source citation to reading a model’s validation errors."
+  },
+  "social": {
+    "github": "https://github.com/Rahid-Khan",
+    "linkedin": "https://www.linkedin.com/in/rahid-khan-ai-ml",
+    "email": "mailto:rahidka524@gmail.com"
+  },
+  "resume": {
+    "pdfUrl": "/resume/Rahid_Khan_CV.pdf"
+  },
+  "skills": [
+    {
+      "projectId": "mcp-research-agent",
+      "title": "Agent orchestration",
+      "detail": "Bind MCP tools to a Groq-hosted model, stream tool events, and pass failures back into the agent loop."
+    },
+    {
+      "projectId": "multi-user-rag-platform",
+      "title": "Retrieval & backend APIs",
+      "detail": "Design FastAPI routes, scope document ingestion to a knowledge base, and return source metadata with streamed answers."
+    },
+    {
+      "projectId": "eye-disease-classification",
+      "title": "Model training & evaluation",
+      "detail": "Train with Keras, compare EfficientNet and ViT, and inspect per-class errors with scikit-learn."
+    }
+  ],
+  "projects": [
+    {
+      "id": "mcp-research-agent",
+      "title": "MCP Research Agent",
+      "category": "Agent orchestration",
+      "githubUrl": "https://github.com/Rahid-Khan/research-model",
+      "description": "A research assistant that calls academic search tools, surfaces execution logs, and returns paper identifiers you can verify.",
+      "stack": [
+        "Python",
+        "MCP",
+        "LangChain",
+        "Flask"
+      ],
+      "problem": "Literature searches often span several indexes and PDF hosts. A useful assistant needs to show which tools it called, which papers it found, and where retrieval failed.",
+      "contribution": "I built the Flask research interface, MCP tool discovery and execution loop, and event stream that shows tool activity beside the answer. The configured MCP servers supply search and retrieval tools. Groq hosts the model, and LangChain exposes the tools to it.",
+      "architecture": {
+        "caption": "The Flask UI renders model text and tool results as separate events from the same agent loop.",
+        "steps": [
+          {
+            "label": "Bind available tools",
+            "detail": "Discover configured MCP tools and bind their schemas to the model."
+          },
+          {
+            "label": "Execute the call",
+            "detail": "Route the selected tool to its MCP server and attach the result to the conversation."
+          },
+          {
+            "label": "Stream answer and logs",
+            "detail": "Send content and tool events to the browser. The system prompt requests arXiv IDs or DOIs."
+          }
+        ]
+      },
+      "decision": {
+        "title": "Return tool failures to the model",
+        "detail": "A tool exception becomes an execution-error result and is sent back with the original call ID. The system prompt asks the model to switch tools after one failure or answer with the evidence it has. A model-stream error ends the turn."
+      },
+      "evidence": {
+        "title": "A captured research run",
+        "detail": "The repository screenshot shows the agent reporting one PDF download from a request for three papers. The execution log also shows failed PDF lookups. The cited arXiv ID makes the reported result independently inspectable.",
+        "links": [
+          {
+            "label": "Original interface capture",
+            "href": "https://github.com/Rahid-Khan/research-model/blob/1088d773303d11da08a7b47bfbe00416eb711579/screenshots/main-interface.png"
+          }
+        ],
+        "trace": {
+          "prompt": "Find three computer-vision papers and download them.",
+          "steps": [
+            {
+              "label": "Search academic sources",
+              "detail": "The request asks for semantic search. The agent says it will look up arXiv IDs."
+            },
+            {
+              "label": "Retrieve a PDF",
+              "detail": "PDF lookups produce errors. The tool log reports a download for 2601.09708v1."
+            },
+            {
+              "label": "Return a paper ID",
+              "detail": "The reply cites Fast-ThinkAct and reports that the other two PDFs were unavailable."
+            }
+          ],
+          "caption": "Adapted from a recorded run in the source repository.",
+          "citation": {
+            "label": "arXiv:2601.09708v1",
+            "href": "https://arxiv.org/abs/2601.09708v1"
+          }
+        }
+      },
+      "limitation": "Tool choice and fallback depend on model behavior and provider availability. The screenshot covers one run. Citation correctness and recovery rates would need a repeatable evaluation across queries.",
+      "inspect": [
+        {
+          "label": "Agent loop",
+          "href": "https://github.com/Rahid-Khan/research-model/blob/1088d773303d11da08a7b47bfbe00416eb711579/agent/mcp_agent.py"
+        },
+        {
+          "label": "Fallback prompt",
+          "href": "https://github.com/Rahid-Khan/research-model/blob/1088d773303d11da08a7b47bfbe00416eb711579/config.py"
+        },
+        {
+          "label": "Flask streaming route",
+          "href": "https://github.com/Rahid-Khan/research-model/blob/1088d773303d11da08a7b47bfbe00416eb711579/routes/chat.py"
+        }
+      ]
+    },
+    {
+      "id": "multi-user-rag-platform",
+      "title": "Multi-User RAG Platform",
+      "category": "Document retrieval",
+      "githubUrl": "https://github.com/Rahid-Khan/fast-api-based-RAG",
+      "description": "A FastAPI application that indexes uploaded documents in per-knowledge-base FAISS stores and streams answers with source details.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "FAISS",
+        "SQLAlchemy"
+      ],
+      "problem": "People need to ask questions over their own documents and inspect the source behind an answer. The same application must route each request to the correct corpus.",
+      "contribution": "I built knowledge-base and document routes, ingestion and indexing, and a chat interface with source details. FAISS handles vector search and configured model providers generate responses from the retrieved context.",
+      "architecture": {
+        "caption": "Upload and chat resolve the same owned knowledge base before either path accesses its FAISS collection.",
+        "steps": [
+          {
+            "label": "Authorize the knowledge base",
+            "detail": "FastAPI checks the requested ID against the authenticated user’s owner ID."
+          },
+          {
+            "label": "Chunk and index",
+            "detail": "Document loaders preserve source metadata. The pipeline chunks text, embeds it, and adds vectors to the stored collection name."
+          },
+          {
+            "label": "Retrieve and cite",
+            "detail": "Chat retrieves from that collection, formats chunks as model context, and emits source names, snippets, and page metadata when available."
+          }
+        ]
+      },
+      "decision": {
+        "title": "Resolve ownership before opening an index",
+        "detail": "The database lookup pairs the knowledge-base ID with the authenticated user’s ID. The upload and chat routes then use the collection name from the matched row. This keeps the client’s selected knowledge-base ID distinct from the storage identifier."
+      },
+      "evidence": {
+        "title": "A source citation in the chat UI",
+        "detail": "The repository capture shows a question about recurrent neural networks, an answer with numbered source controls, and a Source Details panel for a PDF. The chat service emits a separate source event with retrieved snippets and metadata.",
+        "links": [
+          {
+            "label": "Original chat capture",
+            "href": "https://github.com/Rahid-Khan/fast-api-based-RAG/blob/6fc8bd1ff4f305e7397fe424d5712a30f8d8da92/picture/Screenshot%202026-07-24%20150810.png"
+          }
+        ],
+        "trace": {
+          "prompt": "What is RNN?",
+          "steps": [
+            {
+              "label": "Answer excerpt",
+              "detail": "“A Recurrent Neural Network (RNN) is a type of neural network used to process data sequences such as text, time series, or speech.”"
+            },
+            {
+              "label": "Source Details",
+              "detail": "The screenshot shows a PDF citation with page 160 and document ID 5."
+            }
+          ],
+          "caption": "Transcribed from the recorded interface. The underlying retrieved passage is unavailable in the capture."
+        }
+      },
+      "limitation": "The evidence shows the request-scoping design and one citation interaction. A multi-account isolation test and a retrieval-quality benchmark would establish how those paths behave across users and queries.",
+      "inspect": [
+        {
+          "label": "Document ingestion route",
+          "href": "https://github.com/Rahid-Khan/fast-api-based-RAG/blob/6fc8bd1ff4f305e7397fe424d5712a30f8d8da92/app/routers/documents.py"
+        },
+        {
+          "label": "Chat and source events",
+          "href": "https://github.com/Rahid-Khan/fast-api-based-RAG/blob/6fc8bd1ff4f305e7397fe424d5712a30f8d8da92/app/routers/chat.py"
+        },
+        {
+          "label": "FAISS collection storage",
+          "href": "https://github.com/Rahid-Khan/fast-api-based-RAG/blob/6fc8bd1ff4f305e7397fe424d5712a30f8d8da92/app/services/vectorstore.py"
+        }
+      ]
+    },
+    {
+      "id": "eye-disease-classification",
+      "title": "Eye Disease Classification System",
+      "category": "Computer vision",
+      "githubUrl": "https://github.com/Rahid-Khan/eye-disease-",
+      "description": "An evaluation of EfficientNet and Vision Transformer models on an eye-image dataset, with per-class errors and a Flask inference interface.",
+      "stack": [
+        "Python",
+        "Keras",
+        "EfficientNet",
+        "ViT"
+      ],
+      "problem": "Overall accuracy can hide systematic mistakes when classes are imbalanced. This project evaluates image classifiers for ten eye-condition labels, including a healthy class.",
+      "contribution": "I prepared the image pipeline, trained EfficientNetB3 and a Vision Transformer, compared their validation outputs and ensemble, and built a Flask interface to load the saved ensemble and return top predictions.",
+      "architecture": {
+        "caption": "Training and validation run in the notebook. The Flask app loads the saved ensemble for inference.",
+        "steps": [
+          {
+            "label": "Train",
+            "detail": "Resize to 224 × 224, apply training augmentation, and fit EfficientNetB3 and ViT."
+          },
+          {
+            "label": "Evaluate",
+            "detail": "Compare the models and ensemble on the documented 80/20 train/validation split. Inspect per-class recall and the confusion matrix."
+          },
+          {
+            "label": "Run inference",
+            "detail": "Load the Keras ensemble in Flask, preprocess an uploaded image, and return the top three predictions."
+          }
+        ]
+      },
+      "decision": {
+        "title": "Inspect the errors behind aggregate accuracy",
+        "detail": "I compared validation accuracy across both architectures and used the ensemble’s normalized confusion matrix to locate class-level failures. Macular scar had only 1.3% recall across 387 validation images, with many samples labeled diabetic retinopathy or glaucoma."
+      },
+      "evidence": {
+        "title": "Validation results",
+        "detail": "The saved report records 16,242 images across ten classes, with 12,997 training and 3,245 validation samples. The table reports accuracy for this validation run.",
+        "links": [
+          {
+            "label": "Performance summary CSV",
+            "href": "https://github.com/Rahid-Khan/eye-disease-/blob/41be6ce121186db7c14baefb4d1dfe905b871829/results/eye_disease/performance_summary.csv"
+          },
+          {
+            "label": "Per-class report CSV",
+            "href": "https://github.com/Rahid-Khan/eye-disease-/blob/41be6ce121186db7c14baefb4d1dfe905b871829/results/eye_disease/classification_report.csv"
+          }
+        ],
+        "metrics": {
+          "caption": "Accuracy on 3,245 validation images",
+          "rows": [
+            {
+              "label": "EfficientNetB3",
+              "value": "21.2%"
+            },
+            {
+              "label": "Vision Transformer",
+              "value": "44.8%"
+            },
+            {
+              "label": "Ensemble",
+              "value": "45.4%"
+            }
+          ]
+        },
+        "figure": {
+          "src": "/evidence/ensemble-confusion-matrix.png",
+          "width": 3341,
+          "height": 2966,
+          "alt": "Row-normalized confusion matrix for the ensemble across ten classes. The macular-scar diagonal is 0.01.",
+          "caption": "Each row shows predictions for one true label. In the macular-scar row, 23% of images were predicted as diabetic retinopathy and 22% as glaucoma."
+        }
+      },
+      "limitation": "This is an exploratory classification experiment. The repository documents an image-level validation split and contains no external clinical validation or documented patient-level holdout. The Flask app requires a saved model file that is absent from the checked-in repository.",
+      "inspect": [
+        {
+          "label": "Training and evaluation notebook",
+          "href": "https://github.com/Rahid-Khan/eye-disease-/blob/41be6ce121186db7c14baefb4d1dfe905b871829/notebooks/eye_disease_classification_comprehensive.ipynb"
+        },
+        {
+          "label": "Saved validation report",
+          "href": "https://github.com/Rahid-Khan/eye-disease-/blob/41be6ce121186db7c14baefb4d1dfe905b871829/results/eye_disease/final_report.json"
+        },
+        {
+          "label": "Flask inference code",
+          "href": "https://github.com/Rahid-Khan/eye-disease-/blob/41be6ce121186db7c14baefb4d1dfe905b871829/web_app/app.py"
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "education": [
+      {
+        "degree": "BS in Artificial Intelligence",
+        "institution": "CITY University of Science & Information Technology, Peshawar",
+        "date": "Expected 2027"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AI & Machine Learning Training Program",
+        "issuer": "NAVTTC",
+        "date": "2024"
+      }
+    ]
+  }
+}
