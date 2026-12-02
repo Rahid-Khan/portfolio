@@ -14,8 +14,8 @@ export function Portrait({ src, name }: { src: string; name: string }) {
         <Image
           src={src}
           alt={`Portrait of ${name}`}
-          width={460}
-          height={460}
+          width={600}
+          height={600}
           sizes="(max-width: 720px) 220px, 360px"
           preload
           onError={() => setFailed(true)}

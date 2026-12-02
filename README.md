@@ -44,7 +44,7 @@ The form displays a confirmation after EmailJS accepts the request. A rejected r
 
 ## Portrait and credentials
 
-The local hero image at `public/profile/rahid-khan.jpg` is from Rahid Khan’s public GitHub profile. Replace it with the preferred original headshot when that file is available. The hero shows an RK monogram if the portrait fails to load.
+The local hero image at `public/profile/rahid-khan-headshot.jpg` is Rahid Khan’s uploaded 600 × 600 headshot. The hero shows an RK monogram if the portrait fails to load.
 
 The NAVTTC entry links to the résumé where the training is listed. A separate certificate or verification URL can be configured in the credential record.
 
