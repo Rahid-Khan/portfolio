@@ -1,6 +1,6 @@
-# Rahid Khan · AI & Machine Learning Engineer
+# Rahid Khan · Junior AI/ML Engineer
 
-A Next.js App Router portfolio with three project case studies. The homepage, case studies, navigation, and contact links are rendered as HTML. Project copy, evidence, and source links live in `config/portfolio.json` and are checked against the interfaces in `lib/types.ts`.
+A Next.js App Router portfolio with three project case studies. The homepage, case studies, navigation, and contact links are rendered as HTML. The research walkthrough enhances a static transcript, and the contact section keeps a selectable email address alongside the clipboard button. Project copy, evidence, and source links live in `config/portfolio.json` and are checked against the interfaces in `lib/types.ts`. Update semester and graduation in `personal.education` in that file.
 
 ## Run locally
 
@@ -36,17 +36,18 @@ The form displays a confirmation after EmailJS accepts the request. A rejected r
 
 ## Routes and assets
 
-- `/` serves the homepage. Existing section links include `#hero`, `#projects`, `#skills`, `#about`, `#timeline`, `#certificates`, `#github`, and `#contact`.
+- `/` serves the homepage. Existing section links include `#hero`, `#projects`, `#skills`, `#about`, `#education`, `#timeline`, `#certificates`, `#github`, and `#contact`.
 - `/projects/<slug>` serves a prerendered case study. The three IDs in the data file are stable route segments.
 - `/resume/Rahid_Khan_CV.pdf` serves the existing résumé. `/Rahid_Khan_CV.pdf` permanently redirects to it.
 - `/robots.txt` and `/sitemap.xml` use the canonical origin in `lib/data.ts`.
 - `public/evidence/ensemble-confusion-matrix.png` comes from the linked classifier repository and is credited in the case study.
 
-## Vercel migration
+## Portrait and credentials
 
-The Vercel homepage `rahid-khan.vercel.app` serves this repository's previous static implementation at commit `362e0ec89e1692e87b86494bb47cd4bebd0285b1`. The redesign introduces Next.js at the repository root. The résumé redirect, site-verification files, share image, and existing archive remain available at their public URLs.
+The local hero image at `public/profile/rahid-khan.jpg` is from Rahid Khan’s public GitHub profile. Replace it with the preferred original headshot when that file is available. The hero shows an RK monogram if the portrait fails to load.
 
-1. In Vercel, verify the linked repository, production branch, and root directory. Record the current production deployment in case a rollback is needed.
-2. Build a preview from the review branch using the repository root, Next.js preset, and npm lockfile. Check for static-site build or output overrides in the project settings. Decide whether to enable EmailJS.
-3. Check the homepage, three project routes, both PDF URLs, contact links, site-verification files, sitemap, and robots on the preview.
-4. Merge the reviewed change into the production branch when ready. Confirm that `rahid-khan.vercel.app` serves the new deployment and repeat the checks on the public domain.
+The NAVTTC entry links to the résumé where the training is listed. A separate certificate or verification URL can be configured in the credential record.
+
+## Vercel deployment
+
+`rahid-khan.vercel.app` serves the Next.js application from the root of `Rahid-Khan/portfolio`. Vercel builds review branches as previews and serves `main` on the production domain. Verify the GitHub deployment status and preview before merging a design update. The résumé redirect and existing public asset URLs are covered by the production smoke checks.
