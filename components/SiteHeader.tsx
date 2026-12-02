@@ -11,10 +11,10 @@ export function SiteHeader() {
           <span className="brand-name">{portfolio.personal.name}</span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="/#projects">Work</a>
+          <a href="/#projects">Projects</a>
           <a href="/#about">About</a>
+          <a href="/#education">Education</a>
           <a href="/#contact">Contact</a>
-          <a className="nav-resume" href={portfolio.resume.pdfUrl}>Résumé</a>
         </nav>
       </div>
     </header>
