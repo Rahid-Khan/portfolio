@@ -33,7 +33,7 @@ export default function Home() {
           </div>
         </div>
         <div className="portrait-frame">
-          <Portrait src="/profile/rahid-khan.jpg" name={personal.name} />
+          <Portrait src="/profile/rahid-khan-headshot.jpg" name={personal.name} />
         </div>
       </section>
 
