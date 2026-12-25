@@ -5,13 +5,19 @@
     "location": "Peshawar, Pakistan",
     "email": "rahidka524@gmail.com",
     "summary": "I build research agents, document search tools, and computer-vision projects with Python. I especially enjoy turning a model or retrieval pipeline into an API someone can use.",
-    "about": "I’m studying artificial intelligence in Peshawar and looking for an internship or junior AI/ML role. I enjoy making model and retrieval decisions visible in the interface. For my RAG platform, I checked knowledge-base ownership before opening its FAISS index, then surfaced the retrieved source details alongside the answer.",
+    "about": "I am an Artificial Intelligence undergraduate interested in building machine learning systems that solve practical problems. My work spans LLM agents, retrieval-augmented generation, computer vision, and end-to-end AI application development from raw data to deployed APIs.",
     "education": {
       "degree": "BS in Artificial Intelligence",
       "institution": "CITY University of Science & Information Technology, Peshawar",
       "semester": "Seventh semester",
       "expectedGraduation": "2027"
-    }
+    },
+    "heroSummary": "Engineering practical AI solutions. I build research agents, document search tools, and computer-vision systems from data pipelines to production-ready APIs.",
+    "roles": [
+      "AI/ML ENGINEER",
+      "ML ENGINEER",
+      "GENAI ENGINEER"
+    ]
   },
   "social": {
     "github": "https://github.com/Rahid-Khan",
@@ -125,7 +131,22 @@
         "contribution": "I built the Flask interface and MCP execution loop to stream tool activity alongside the answer.",
         "decision": "I pass tool failures back with their original call ID so the model can switch tools or answer with the evidence it has.",
         "outcome": "In the recorded run, the agent reported downloading one of three requested PDFs and returned an arXiv ID."
-      }
+      },
+      "cover": "research",
+      "cardMetrics": [
+        {
+          "value": "44+",
+          "label": "External tools"
+        },
+        {
+          "value": "5",
+          "label": "MCP servers"
+        },
+        {
+          "value": "Live",
+          "label": "Tool event stream"
+        }
+      ]
     },
     {
       "id": "multi-user-rag-platform",
@@ -205,7 +226,22 @@
         "contribution": "I built the FastAPI routes for document ingestion, indexing, and chat with source details.",
         "decision": "I check that the authenticated user owns the knowledge base before opening its FAISS index.",
         "outcome": "The recorded chat shows a source citation with a PDF page and document ID."
-      }
+      },
+      "cover": "rag",
+      "cardMetrics": [
+        {
+          "value": "Per-user",
+          "label": "Knowledge bases"
+        },
+        {
+          "value": "FAISS",
+          "label": "Vector search"
+        },
+        {
+          "value": "Cited",
+          "label": "Source details"
+        }
+      ]
     },
     {
       "id": "eye-disease-classification",
@@ -299,7 +335,22 @@
         "contribution": "I prepared the dataset, compared EfficientNetB3 and ViT, and built a Flask inference interface for the saved ensemble.",
         "decision": "I used the confusion matrix to compare per-class errors after evaluating the models on an 80/20 image split.",
         "outcome": "Macular scar had 1.3% recall on 387 validation images, which exposes a weakness hidden by overall accuracy."
-      }
+      },
+      "cover": "vision",
+      "cardMetrics": [
+        {
+          "value": "45.4%",
+          "label": "Ensemble accuracy"
+        },
+        {
+          "value": "10",
+          "label": "Condition classes"
+        },
+        {
+          "value": "16k+",
+          "label": "Training images"
+        }
+      ]
     }
   ],
   "timeline": {
@@ -308,8 +359,140 @@
         "name": "AI & Machine Learning Training Program",
         "issuer": "NAVTTC",
         "date": "2024",
-        "document": "/resume/Rahid_Khan_CV.pdf"
+        "document": "/resume/Rahid_Khan_CV.pdf",
+        "detail": "Structured training in AI and machine learning fundamentals, including practical model-building workflows."
       }
     ]
+  },
+  "currentlyFocused": [
+    "LLM Agents",
+    "RAG Systems",
+    "Computer Vision",
+    "Model Evaluation",
+    "MCP Tooling",
+    "Backend APIs",
+    "Data Pipelines"
+  ],
+  "whatIBuild": [
+    "Machine learning model development & evaluation",
+    "LLM agents with MCP tool calling",
+    "Retrieval-augmented generation over private documents",
+    "REST API backends with Flask & FastAPI",
+    "Data pipelines: preprocessing to model inference"
+  ],
+  "workflow": [
+    {
+      "step": "01",
+      "title": "Data",
+      "detail": "Collect & preprocess"
+    },
+    {
+      "step": "02",
+      "title": "Understand",
+      "detail": "EDA & feature analysis"
+    },
+    {
+      "step": "03",
+      "title": "Model",
+      "detail": "Train & tune"
+    },
+    {
+      "step": "04",
+      "title": "Evaluate",
+      "detail": "Metrics & validation"
+    },
+    {
+      "step": "05",
+      "title": "Deploy",
+      "detail": "API & integration"
+    },
+    {
+      "step": "06",
+      "title": "Inspect",
+      "detail": "Logs & source traces"
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "Machine Learning",
+      "tone": "lime",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-learn",
+        "CNN",
+        "Vision Transformers",
+        "Grad-CAM"
+      ]
+    },
+    {
+      "title": "LLMs & Agents",
+      "tone": "pink",
+      "items": [
+        "LangChain",
+        "MCP",
+        "RAG",
+        "Groq",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "title": "Backend & APIs",
+      "tone": "ink",
+      "items": [
+        "Python",
+        "Flask",
+        "FastAPI",
+        "Docker",
+        "FAISS",
+        "SQLAlchemy"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "title": "BS in Artificial Intelligence",
+      "organization": "CITY University of Science & Information Technology, Peshawar",
+      "dates": "Expected 2027",
+      "detail": "Currently in the seventh semester. Coursework and projects cover machine learning, computer vision, NLP, and deploying models behind APIs.",
+      "tone": "lime"
+    },
+    {
+      "title": "AI & Machine Learning Training Program",
+      "organization": "NAVTTC",
+      "dates": "2024",
+      "detail": "Completed a structured training program covering AI and machine learning fundamentals. The training is listed on my résumé.",
+      "tone": "pink"
+    }
+  ],
+  "quickProfile": {
+    "stats": [
+      {
+        "value": "B.S.",
+        "label": "Artificial Intelligence",
+        "note": "CITY UNIVERSITY",
+        "tone": "lime"
+      },
+      {
+        "value": "2027",
+        "label": "Expected graduation",
+        "note": "SEVENTH SEMESTER",
+        "tone": "ink"
+      },
+      {
+        "value": "Python",
+        "label": "Primary language",
+        "note": "+ SQL",
+        "tone": "lime"
+      },
+      {
+        "value": "AI/ML",
+        "label": "Primary focus",
+        "note": "GENAI SYSTEMS",
+        "tone": "dark"
+      }
+    ],
+    "approachTitle": "How I build AI systems",
+    "approach": "I approach machine learning as a complete engineering system — not just model training. It starts with understanding the real problem and building a clean data or retrieval pipeline, then training or prompting models that I can inspect. Production-minded APIs connect the model to an interface, and logs, citations, or evaluation figures make the result easier to check."
   }
 }

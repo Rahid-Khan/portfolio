@@ -48,7 +48,7 @@ export function ResearchWalkthrough({ trace }: { trace: RecordedTrace }) {
         <div className="walkthrough-heading">
           <p>Recorded research run</p>
           {hydrated && !reduced && (
-            <button type="button" className="button secondary compact" onClick={() => setPaused(!paused)}>
+            <button type="button" className="button ghost" onClick={() => setPaused(!paused)}>
               {paused ? "Play walkthrough" : "Pause walkthrough"}
             </button>
           )}

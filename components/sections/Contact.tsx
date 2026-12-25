@@ -7,26 +7,27 @@ export default function Contact() {
   const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
   const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+  const emailjs = serviceId && templateId && publicKey
+    ? { serviceId, templateId, publicKey }
+    : undefined;
 
   return (
-    <section className="container section" id="contact" aria-labelledby="contact-title">
-      <div className="contact-panel">
-        <div>
-          <h2 id="contact-title">Have an AI/ML internship or junior role in mind?</h2>
-          <p>I’d be happy to walk you through my research agent, RAG platform, or computer-vision work.</p>
-        </div>
-        <div>
-          <a className="email-link" href={social.email}>{personal.email}</a>
-          <div className="copy-line"><CopyEmail email={personal.email} /></div>
-          <div className="contact-links">
-            <a id="github" href={social.github}>GitHub</a>
-            <a href={social.linkedin}>LinkedIn</a>
-            <a href={resume.pdfUrl}>Résumé (PDF)</a>
+    <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <div className="wrap contact-grid">
+        <div className="contact-panel">
+          <span className="contact-kicker">05 / Contact</span>
+          <h2 id="contact-title">Let&apos;s build something impactful<span>.</span></h2>
+          <p>Open to AI/ML internships, research opportunities, and real-world problem solving.</p>
+          <p className="reply-pill"><i /> Usually replies within 24 hours</p>
+          <CopyEmail email={personal.email} />
+          <div className="social-grid">
+            <a className="social github" id="github" href={social.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a className="social linkedin" href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="social resume" href={resume.pdfUrl}>Résumé ↗</a>
+            <a className="social mail" href={social.email}>Email ↗</a>
           </div>
         </div>
-        {serviceId && templateId && publicKey && (
-          <ContactForm config={{ serviceId, templateId, publicKey }} email={personal.email} />
-        )}
+        <ContactForm emailjs={emailjs} email={personal.email} />
       </div>
     </section>
   );

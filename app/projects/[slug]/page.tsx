@@ -34,20 +34,20 @@ export default async function CaseStudy({ params }: RouteProps) {
   const { category, title, description, githubUrl, liveUrl, stack, architecture, decision, evidence } = project;
 
   return (
-    <main id="main-content" tabIndex={-1} className="container case-page">
+    <main id="main-content" tabIndex={-1} className="case-page">
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Preserve native fragment navigation. */}
-      <a className="back-link" href="/#projects">All projects</a>
+      <a className="back-link" href="/#projects">← All projects</a>
       <article>
         <div className="case-header">
-          <p className="eyebrow">{category}</p>
+          <p className="kicker">{category}</p>
           <h1>{title}</h1>
           <p className="case-lede">{description}</p>
           <ul className="tags" aria-label="Technology stack">
             {stack.map((item) => <li key={item}>{item}</li>)}
           </ul>
           <div className="actions">
-            <a className="button primary" href={githubUrl}>View source on GitHub</a>
-            {liveUrl && <a className="button secondary" href={liveUrl}>Open live demo</a>}
+            <a className="button dark" href={githubUrl}>View source on GitHub</a>
+            {liveUrl && <a className="button ghost" href={liveUrl}>Open live demo</a>}
           </div>
         </div>
 

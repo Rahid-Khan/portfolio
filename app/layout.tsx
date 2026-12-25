@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { origin, portfolio } from "@/lib/data";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const sans = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 const { personal } = portfolio;
-const title = `${personal.name} | ${personal.title}`;
+const title = `${personal.name} — AI & ML Engineer`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -26,21 +26,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description: personal.summary },
 };
 
-export const viewport: Viewport = { themeColor: "#0B1220" };
+export const viewport: Viewport = { themeColor: "#f5f5f2" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <SiteHeader />
         {children}
-        <footer className="site-footer">
-          <div className="container footer-inner">
-            <Link prefetch={false} href="/">{personal.name}</Link>
-            <span>{personal.location}</span>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

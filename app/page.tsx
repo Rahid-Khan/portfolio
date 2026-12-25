@@ -1,116 +1,245 @@
 import { Portrait } from "@/components/Portrait";
-import { EvaluationFigure, Trace } from "@/components/ProjectEvidence";
-import { ResearchWalkthrough } from "@/components/ResearchWalkthrough";
+import { ProjectCover } from "@/components/ProjectCover";
+import { Typewriter } from "@/components/Typewriter";
 import Contact from "@/components/sections/Contact";
 import { portfolio, projectPath, projects } from "@/lib/data";
 
-const keywords = [
-  { label: "Python", href: "#skills" },
-  { label: "MCP", href: "#mcp-research-agent" },
-  { label: "FastAPI", href: "#multi-user-rag-platform" },
-  { label: "Retrieval", href: "#multi-user-rag-platform" },
-  { label: "Computer Vision", href: "#eye-disease-classification" },
-];
+const marquee = ["Data", "Model", "Train", "Predict", "Optimize", "Deploy", "Impact", "Innovate"];
 
 export default function Home() {
-  const { personal, resume, timeline, skills } = portfolio;
-  const { education } = personal;
+  const { personal, resume, currentlyFocused, whatIBuild, workflow, milestones, skillGroups, quickProfile, timeline } = portfolio;
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="container hero" id="hero" aria-labelledby="name">
-        <div className="intro">
-          <p className="location">{personal.location}</p>
-          <h1 id="name">{personal.name}</h1>
-          <p className="role">{personal.title}</p>
-          <p className="summary">
-            I’m in my {education.semester.toLowerCase()} of a {education.degree} in Peshawar. {personal.summary}
-          </p>
-          <div className="actions">
-            <a className="button primary" href="#projects">View my projects</a>
-            <a className="button secondary" href={resume.pdfUrl} download>Download résumé</a>
-            <a className="button text-button" href="#contact">Contact me</a>
+      <section className="hero" id="top" aria-labelledby="name">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-inner">
+          <div className="intro">
+            <h1 id="name">
+              {personal.name}
+              <span className="name-dot" aria-hidden="true" />
+            </h1>
+            <p className="role-badge">
+              <Typewriter words={personal.roles} />
+            </p>
+            <p className="summary">{personal.heroSummary}</p>
+            <div className="hero-actions">
+              <a className="button dark" href="#projects">View Projects</a>
+              <a className="button ghost" href="#contact">Contact Me</a>
+              <a className="button ghost" href={resume.pdfUrl}>Resume</a>
+            </div>
           </div>
-        </div>
-        <div className="portrait-frame">
           <Portrait src="/profile/rahid-khan-headshot.jpg" name={personal.name} />
         </div>
-      </section>
-
-      <nav aria-label="Skills and related projects" className="keyword-band">
-        <ul className="container keyword-list" role="list">
-          {keywords.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
-        </ul>
-      </nav>
-
-      <section className="container section work" id="projects" aria-labelledby="work-title">
-        <h2 id="work-title">Featured projects</h2>
-        <div className="work-grid">
-          {projects.map((project, index) => (
-            <article key={project.id} id={project.id} className={index === 0 ? "project-card featured" : "project-card"}>
-              <div className="project-copy">
-                <p className="eyebrow">{project.category}</p>
-                <h3><a href={projectPath(project.id)}>{project.title}</a></h3>
-                <p>{project.problem}</p>
-              </div>
-              <div className="project-figure">
-                {index === 0 && project.evidence.trace && <ResearchWalkthrough trace={project.evidence.trace} />}
-                {index !== 0 && project.evidence.trace && <Trace trace={project.evidence.trace} />}
-                {project.evidence.figure && <EvaluationFigure figure={project.evidence.figure} />}
-              </div>
-              <div className="project-copy project-notes">
-                <dl className="project-details">
-                  <div><dt>My contribution</dt><dd>{project.preview.contribution}</dd></div>
-                  <div><dt>Engineering decision</dt><dd>{project.preview.decision}</dd></div>
-                  <div><dt>What I observed</dt><dd>{project.preview.outcome}</dd></div>
-                </dl>
-                <ul className="tags" aria-label="Technology stack" role="list">
-                  {project.stack.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-                <div className="actions">
-                  <a className="button secondary" href={projectPath(project.id)} aria-label={`Read case study for ${project.title}`}>Read case study</a>
-                  <a className="button text-button" href={project.githubUrl} aria-label={`View source for ${project.title}`}>View source</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="container section about" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p className="about-copy">{personal.about}</p>
-        <div id="skills">
-          <h3 className="subheading">Skills</h3>
-          <div className="skills-grid">
-            {skills.map(({ projectId, title, detail }) => (
-              <div key={projectId} className="skill">
-                <h4>{title}</h4>
-                <p>{detail}</p>
-                <a href={projectPath(projectId)}>See how I used it</a>
-              </div>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...marquee, ...marquee, ...marquee, ...marquee].map((item, index) => (
+              <span key={`${item}-${index}`}>{item}<i>✦</i></span>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container section" id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education & credentials</h2>
-        <div className="education-grid">
-          <div id="timeline" className="credential education">
-            <p className="eyebrow">{education.semester} · Expected {education.expectedGraduation}</p>
-            <h3>{education.degree}</h3>
-            <p>{education.institution}</p>
+      <section className="section about" id="about" aria-labelledby="about-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="about-title">About<span>.</span></h2>
+            <span className="kicker">01 / Who I am</span>
           </div>
-          {timeline.certifications.map(({ name, issuer, date, document }) => (
-            <div className="credential" id="certificates" key={name}>
-              <p className="eyebrow">{issuer} · {date}</p>
-              <h3>{name}</h3>
-              {document && <a href={document}>See training listed in my résumé (PDF)</a>}
+          <div className="about-grid">
+            <article className="card about-card">
+              <p>
+                I am an Artificial Intelligence undergraduate interested in building{" "}
+                <mark className="lime">machine learning systems</mark> that solve practical problems. My work spans{" "}
+                <mark className="pink">LLM agents</mark>, <mark className="lime">retrieval-augmented generation</mark>,{" "}
+                <mark className="pink">computer vision</mark>, and end-to-end AI application development from raw data to deployed APIs.
+              </p>
+              <p className="muted">Currently learning, building, testing, and shipping.</p>
+              <ul className="meta-pills">
+                <li>{personal.location}</li>
+                <li>AI/ML Engineer</li>
+                <li>{personal.education.semester}</li>
+              </ul>
+            </article>
+            <article className="card build-card">
+              <h3>What I build</h3>
+              <ul>
+                {whatIBuild.map((item) => <li key={item}><span>→</span>{item}</li>)}
+              </ul>
+            </article>
+          </div>
+          <article className="workflow-card">
+            <div className="workflow-head">
+              <span className="workflow-icon" aria-hidden="true">↗</span>
+              <div>
+                <h3>How I work</h3>
+                <p>Engineering workflow</p>
+              </div>
             </div>
-          ))}
+            <ol className="workflow-steps">
+              {workflow.map(({ step, title, detail }) => (
+                <li key={step}>
+                  <span>{step}</span>
+                  <div>
+                    <strong>{title}</strong>
+                    <p>{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </article>
+          <article className="card focus-card">
+            <p className="focus-label">Currently focused on</p>
+            <ul className="focus-pills">
+              {currentlyFocused.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </article>
         </div>
       </section>
+
+      <section className="section experience" id="experience" aria-labelledby="experience-title">
+        <div className="wrap">
+          <div className="section-head center">
+            <h2 id="experience-title">Experience & Education<span>.</span></h2>
+            <span className="kicker">Milestones Timeline</span>
+          </div>
+          <ol className="timeline">
+            {milestones.map((item, index) => (
+              <li key={item.title} className={index % 2 === 0 ? "left" : "right"}>
+                <span className={`timeline-dot ${item.tone}`} />
+                <article className="card timeline-card">
+                  <div className="timeline-top">
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p className="org">{item.organization}</p>
+                    </div>
+                    <span className={`date-badge ${item.tone}`}>{item.dates}</span>
+                  </div>
+                  <p>{item.detail}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section skills" id="skills" aria-labelledby="skills-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="skills-title">Skills & Tools<span>.</span></h2>
+            <span className="kicker">02 / Core competencies</span>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group, index) => (
+              <article key={group.title} className={`card skill-card${index === 1 ? " offset" : ""}`}>
+                <span className={`skill-label ${group.tone}`}>{group.title}</span>
+                <ul>
+                  {group.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section projects" id="projects" aria-labelledby="projects-title">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <h2 id="projects-title">Featured Projects<span>.</span></h2>
+              <p className="section-sub">Applied ML systems, not template demos</p>
+            </div>
+            <span className="kicker">03 / Case studies</span>
+          </div>
+          <div className="project-list">
+            {projects.map((project, index) => (
+              <article key={project.id} id={project.id} className="project-card">
+                <div className="project-copy">
+                  <div className="project-meta">
+                    <span className={`skill-label ${index === 1 ? "ink" : "lime"}`}>{project.category}</span>
+                    <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p className="project-lede">{project.description}</p>
+                  <div className="project-block">
+                    <h4><i className="dot pink" /> The Problem</h4>
+                    <p>{project.problem}</p>
+                  </div>
+                  <div className="project-block">
+                    <h4><i className="dot lime" /> Architecture Decisions</h4>
+                    <p>{project.decision.detail}</p>
+                  </div>
+                  <dl className="project-metrics">
+                    {project.cardMetrics.map(({ value, label }) => (
+                      <div key={label}>
+                        <dt>{value}</dt>
+                        <dd>{label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ul className="tags">
+                    {project.stack.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+                <div className="project-visual">
+                  <ProjectCover cover={project.cover} title={project.title} />
+                  <div className="project-actions">
+                    {project.liveUrl && <a className="live" href={project.liveUrl}>Live Demo</a>}
+                    <a href={project.githubUrl}>View Source</a>
+                    <a href={projectPath(project.id)}>Deep Dive ↗</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section certificates" id="certificates" aria-labelledby="certificates-title">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <h2 id="certificates-title">Certifications<span>.</span></h2>
+              <p className="section-sub">Professional credentials — NAVTTC</p>
+            </div>
+            <span className="kicker dark">05 / Credentials</span>
+          </div>
+          <div className="cert-grid">
+            {timeline.certifications.map((cert) => (
+              <article key={cert.name} className="card cert-card">
+                <span className="cert-badge">{cert.issuer} • {cert.date}</span>
+                <h3>{cert.name}</h3>
+                <p>{cert.detail}</p>
+                {cert.document && <a href={cert.document}>View certificate ↗</a>}
+              </article>
+            ))}
+          </div>
+          <a className="button dark cert-all" href={resume.pdfUrl}>View résumé ↗</a>
+        </div>
+      </section>
+
+      <section className="section profile" id="impact" aria-labelledby="profile-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="profile-title">Quick Profile<span>.</span></h2>
+            <span className="kicker ghost">04 / At a glance</span>
+          </div>
+          <div className="stat-grid">
+            {quickProfile.stats.map((stat) => (
+              <article key={stat.label} className={`stat-card ${stat.tone}`}>
+                <p className="stat-value">{stat.value}</p>
+                <p className="stat-label">{stat.label}</p>
+                <p className="stat-note">{stat.note}</p>
+              </article>
+            ))}
+          </div>
+          <article className="approach-card">
+            <h3>{quickProfile.approachTitle}</h3>
+            <p>{quickProfile.approach}</p>
+          </article>
+        </div>
+      </section>
+
       <Contact />
     </main>
   );

@@ -15,12 +15,14 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <>
-      <button type="button" className="button secondary" onClick={copy}>Copy email</button>
+    <div className="copy-email">
+      <div className="copy-row">
+        <a href={`mailto:${email}`}>{email}</a>
+        <button type="button" onClick={copy}>{status === "copied" ? "Copied" : "Copy"}</button>
+      </div>
       <span className="copy-status" role="status">
-        {status === "copied" && "Email copied."}
         {status === "error" && "Couldn’t copy automatically. Select the address to copy it manually."}
       </span>
-    </>
+    </div>
   );
 }
